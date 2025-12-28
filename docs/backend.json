@@ -1,0 +1,446 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL of the user's avatar image.",
+          "format": "uri"
+        },
+        "language": {
+          "type": "string",
+          "description": "The user's preferred language (ne/en)."
+        },
+        "birthday": {
+          "type": "string",
+          "description": "The user's birthday.",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "The user's timezone."
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "email",
+        "language"
+      ]
+    },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores user preferences and non-sensitive information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 UserProfile)"
+        },
+        "ttsEnabled": {
+          "type": "boolean",
+          "description": "Flag indicating if text-to-speech is enabled."
+        },
+        "nsfwFilter": {
+          "type": "boolean",
+          "description": "Flag indicating if NSFW filter is enabled."
+        },
+        "relationshipGoals": {
+          "type": "string",
+          "description": "User's relationship goals."
+        },
+        "communicationStyle": {
+          "type": "string",
+          "description": "User's preferred communication style."
+        },
+        "hobbies": {
+          "type": "array",
+          "description": "User's hobbies.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interests": {
+          "type": "array",
+          "description": "User's interests.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "goals": {
+          "type": "array",
+          "description": "User's goals.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferences": {
+          "type": "string",
+          "description": "User's general preferences."
+        }
+      },
+      "required": [
+        "id",
+        "userId"
+      ]
+    },
+    "Persona": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Persona",
+      "type": "object",
+      "description": "Represents an AI companion persona.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the persona."
+        },
+        "name": {
+          "type": "string",
+          "description": "The persona's name."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the persona's personality and background."
+        },
+        "basePersonality": {
+          "type": "string",
+          "description": "Core traits and communication style of the persona."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "basePersonality"
+      ]
+    },
+    "Conversation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Conversation",
+      "type": "object",
+      "description": "Represents a conversation between a user and a persona.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the conversation."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Conversation)"
+        },
+        "personaId": {
+          "type": "string",
+          "description": "Reference to Persona. (Relationship: Persona 1:N Conversation)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The time the conversation started.",
+          "format": "date-time"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "The time the conversation was last updated.",
+          "format": "date-time"
+        },
+        "relationshipStage": {
+          "type": "string",
+          "description": "The current relationship stage in the conversation."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "personaId",
+        "startTime"
+      ]
+    },
+    "Message": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Message",
+      "type": "object",
+      "description": "Represents a single message within a conversation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the message."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Reference to Conversation. (Relationship: Conversation 1:N Message)"
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Reference to either User or Persona, indicating the sender."
+        },
+        "text": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The time the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "senderId",
+        "text",
+        "timestamp"
+      ]
+    },
+    "Memory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Memory",
+      "type": "object",
+      "description": "Represents a piece of information learned about a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the memory."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Memory)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Category of the memory (personal, interests, goals, preferences, relationship)."
+        },
+        "data": {
+          "type": "string",
+          "description": "Key-value pairs of learned information stored as stringified JSON."
+        },
+        "sourceConversationId": {
+          "type": "string",
+          "description": "Reference to Conversation where the memory was extracted."
+        },
+        "extractedDate": {
+          "type": "string",
+          "description": "The date when the memory was extracted.",
+          "format": "date-time"
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence level (0.0-1.0) about the accuracy of the memory."
+        },
+        "lastUsed": {
+          "type": "string",
+          "description": "Timestamp when the memory was last used.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "categoryId",
+        "data",
+        "extractedDate",
+        "confidence"
+      ]
+    },
+    "Subscription": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Subscription",
+      "type": "object",
+      "description": "Represents the subscription status of a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the subscription."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 Subscription)"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the subscription (active, cancelled, etc.)."
+        },
+        "features": {
+          "type": "string",
+          "description": "Stringified JSON representing features available with the subscription."
+        },
+        "coins": {
+          "type": "number",
+          "description": "Number of virtual coins available to the user."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "status"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Root document for all user-related data. Authorization is based on matching {userId} to request.auth.uid.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userProfiles/{userProfileId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile preferences and non-sensitive information. Path-based ownership is enforced, where {userId} must match request.auth.uid.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "userProfileId",
+              "description": "The unique identifier for the user profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/personas/{personaId}",
+        "definition": {
+          "entityName": "Persona",
+          "schema": {
+            "$ref": "#/backend/entities/Persona"
+          },
+          "description": "Stores available AI companion personas. Publicly readable data.",
+          "params": [
+            {
+              "name": "personaId",
+              "description": "The unique identifier for the persona."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/conversations/{conversationId}",
+        "definition": {
+          "entityName": "Conversation",
+          "schema": {
+            "$ref": "#/backend/entities/Conversation"
+          },
+          "description": "Stores conversations between a user and a persona. Path-based ownership is enforced, where {userId} must match request.auth.uid.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "conversationId",
+              "description": "The unique identifier for the conversation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/conversations/{conversationId}/messages/{messageId}",
+        "definition": {
+          "entityName": "Message",
+          "schema": {
+            "$ref": "#/backend/entities/Message"
+          },
+          "description": "Stores messages within a conversation. Path-based ownership enforced. {userId} must match request.auth.uid.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "conversationId",
+              "description": "The unique identifier for the conversation."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique identifier for the message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/memories/{memoryId}",
+        "definition": {
+          "entityName": "Memory",
+          "schema": {
+            "$ref": "#/backend/entities/Memory"
+          },
+          "description": "Stores user memories. Path-based ownership enforced. {userId} must match request.auth.uid.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "memoryId",
+              "description": "The unique identifier for the memory."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/subscriptions/{subscriptionId}",
+        "definition": {
+          "entityName": "Subscription",
+          "schema": {
+            "$ref": "#/backend/entities/Subscription"
+          },
+          "description": "Stores subscription status of a user. Path-based ownership enforced. {userId} must match request.auth.uid.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "subscriptionId",
+              "description": "The unique identifier for the subscription."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure prioritizes authorization independence and QAPs (Rules are not Filters) using denormalization. All user-owned data is structured under `/users/{userId}` for simplified, path-based security rules. The structure is designed to accommodate the memory system, bilingual support, and persona relationships. Explicit path definitions and schema references enhance debuggability.\n\nAuthorization Independence is achieved by:\n\n*   User Profile Data: All data related to a user's profile, conversations, memories, and subscriptions is stored under the `/users/{userId}` path. This creates a clear ownership model, allowing security rules to be based solely on `request.auth.uid == userId`, avoiding `get()` calls and ensuring atomic operations.\n\nQAPs (Rules are not Filters) are supported by:\n\n*   Structural Segregation: Data with different access requirements are separated into different collections. Private user data resides under `/users/{userId}`, while global data like available Personas is stored in a separate `/personas` collection, simplifying list operations. For example listing all the conversations of the user is only based on the parameter `userId`.\n\n*   Membership Model: Collaborative data structures, such as shared memory entries, will be implemented via a membership map (`members: {uid1: \"role\", uid2: \"role\"}`). The `Memory` entries store user-specific data and require careful consideration for privacy and access control, potentially using separate collections based on the `categoryId` if granular control is needed."
+  }
+}
